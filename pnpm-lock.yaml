@@ -26,7 +26,7 @@ importers:
         version: 12.3.0
       prettier:
         specifier: ^3.9.9
-        version: 3.10.1
+        version: 3.10.2
 
 packages:
 
@@ -240,8 +240,8 @@ packages:
   pkg-types@2.3.0:
     resolution: {integrity: sha512-SIqCzDRg0s9npO5XQ3tNZioRY1uK06lA41ynBC1YmFTmnY6FjUjVt6s4LoADmwoig1qqD0oK8h1p/8mlMx8Oig==}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -442,7 +442,7 @@ snapshots:
       exsolve: 1.0.8
       pathe: 2.0.3
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   quansync@0.2.11: {}
 
