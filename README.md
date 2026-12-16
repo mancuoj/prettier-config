@@ -4,20 +4,27 @@
 [![npm downloads][npm-downloads-src]][npm-downloads-href]
 [![License][license-src]][license-href]
 
-Opinionated [Prettier](https://prettier.io) config — usable as a shareable config or via a one-command CLI setup.
+Modern, **ESM-only** [Prettier](https://prettier.io) configuration written in TypeScript — powered by [`@prettier/plugin-oxc`](https://github.com/oxc-project/oxc) and [`prettier-plugin-tailwindcss`](https://github.com/tailwindlabs/prettier-plugin-tailwindcss).
 
-> Requires Node.js `>=20.6`.
+> **ESM-only** · Requires Node.js `>=22.18` · Prettier `>=3.8`
 
-## Usage
+## Quick Start
 
-Set up a project in one command (run it in your project root):
+Set up a project in one command (run in your project root):
 
 ```sh
 pnpm dlx @mancuoj/prettier-config
-# or: npx @mancuoj/prettier-config
 ```
 
-It installs `prettier` and `@mancuoj/prettier-config` as dev dependencies, then adds the `format` script and the `prettier` field to your `package.json`. Run `pnpm format` to format your project.
+Available CLI flags:
+
+```sh
+pnpm dlx @mancuoj/prettier-config --tailwind   # force-enable Tailwind CSS preset
+pnpm dlx @mancuoj/prettier-config --config     # generate prettier.config.js using defineConfig()
+pnpm dlx @mancuoj/prettier-config --help
+```
+
+It installs `prettier` and `@mancuoj/prettier-config` as dev dependencies, adds `"format": "prettier -w ."`, and wires up your Prettier config.
 
 <details>
 <summary>Manual install</summary>
@@ -26,7 +33,7 @@ It installs `prettier` and `@mancuoj/prettier-config` as dev dependencies, then 
 pnpm i -D prettier @mancuoj/prettier-config
 ```
 
-Add the following to your `package.json`:
+Add to `package.json`:
 
 ```json
 {
@@ -39,11 +46,65 @@ Add the following to your `package.json`:
 
 </details>
 
-## Features
+## Tailwind CSS
 
-- 2 spaces, no semicolons, single quotes
-- Trailing commas, 100 print width
-- Ignores common build output and lockfiles (`dist`, `.next`, `pnpm-lock.yaml`, …)
+Tailwind CSS class sorting is **auto-enabled** whenever `tailwindcss` is installed in your project — no extra plugin install required. Utility helpers (`clsx`, `cn`, `cva`, `tv`, `tw`, `twMerge`) are sorted out of the box.
+
+### Always-on preset (monorepos / root config)
+
+```json
+{
+  "prettier": "@mancuoj/prettier-config/tailwind"
+}
+```
+
+### Custom config & Tailwind v4 (`prettier.config.js` or `prettier.config.ts`)
+
+```ts
+import { defineConfig } from '@mancuoj/prettier-config'
+
+export default defineConfig({
+  tailwind: {
+    // Point to your CSS entry file for Tailwind v4 custom @theme tokens
+    stylesheet: './src/app/globals.css',
+    functions: ['clsx', 'cn', 'cva', 'twMerge'],
+  },
+})
+```
+
+### Disabling plugins or adding your own
+
+```ts
+import { defineConfig } from '@mancuoj/prettier-config'
+
+export default defineConfig({
+  oxc: true,
+  tailwind: false,
+  plugins: ['prettier-plugin-astro'],
+})
+```
+
+> When `tailwind` is enabled alongside custom `plugins`, `defineConfig()` automatically keeps `prettier-plugin-tailwindcss` **last** as required by Prettier, and merges your `overrides` after the built-in ignore rules.
+
+## Defaults
+
+| Option          | Value                            |
+| --------------- | -------------------------------- |
+| `semi`          | `false`                          |
+| `singleQuote`   | `true`                           |
+| `trailingComma` | `'all'`                          |
+| `printWidth`    | `100`                            |
+| JS/TS Parser    | `@prettier/plugin-oxc`           |
+| Tailwind CSS    | Auto-detected (`tailwindcss`)    |
+| Ignores         | Build outputs, caches, lockfiles |
+
+## Development
+
+```sh
+pnpm build     # compile src/*.ts -> dist/ (ESM + .d.ts)
+pnpm check     # build + oxlint + tsc + prettier --check + node --test + publint + attw
+pnpm release   # bump version & tag via bumpp (npm publish runs in CI via Trusted Publishing)
+```
 
 ## License
 
