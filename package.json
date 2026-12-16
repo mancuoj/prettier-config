@@ -6,7 +6,10 @@
   "author": "mancuoj <mancuoj@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/mancuoj/prettier-config#readme",
-  "repository": "mancuoj/prettier-config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mancuoj/prettier-config.git"
+  },
   "bugs": "https://github.com/mancuoj/prettier-config/issues",
   "sideEffects": false,
   "engines": {
@@ -41,12 +44,11 @@
     "access": "public"
   },
   "bin": {
-    "prettier-config": "./dist/cli.js"
+    "prettier-config": "dist/cli.js"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
     "prepare": "pnpm build",
-    "prepack": "pnpm build",
     "format": "prettier -w .",
     "format:check": "prettier --check .",
     "lint": "oxlint",
